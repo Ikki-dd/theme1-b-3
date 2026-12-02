@@ -10,8 +10,6 @@ submitButton.addEventListener("click", () => {
 
     const user = document.getElementById("user_button").value;
 
-   
-
     const breakfast = document.querySelector(
         'input[name="Breakfast_Schedule"]:checked'
     );
@@ -28,6 +26,26 @@ submitButton.addEventListener("click", () => {
         alert("朝食・昼食・夕食をすべて選択してください。");
         return;
     }
+
+
+      // 登録済みかチェック
+  if (mealData[user]) {
+
+    const isChanged =
+      mealData[user].breakfast !== breakfast.value ||
+      mealData[user].lunch !== lunch.value ||
+      mealData[user].dinner !== dinner.value;
+
+    if (isChanged) {
+      const result = confirm(
+        `${user} さんは既に登録されています。\n内容を変更しますか？`
+      );
+
+      if (!result) {
+        return;
+      }
+    }
+  }
 
     mealData[user] = {
         breakfast: breakfast.value,
