@@ -10,11 +10,7 @@ submitButton.addEventListener("click", () => {
 
     const user = document.getElementById("user_button").value;
 
-    // 登録済み判定
-    if (mealData[user]) {
-        alert(user + " さんは既に登録済みです。変更できません。");
-        return;
-    }
+   
 
     const breakfast = document.querySelector(
         'input[name="Breakfast_Schedule"]:checked'
