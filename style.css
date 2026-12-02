@@ -1,178 +1,490 @@
+/* =========================================
+   全体レイアウト
+========================================= */
+
 body {
   min-height: 100vh;
   margin: 0;
-  padding: 20px;
+  padding: 32px 16px 56px;
+
   box-sizing: border-box;
 
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 
-  font-family: "Yu Gothic Rounded",
-               "BIZ UDGothic",
-               "Hiragino Maru Gothic ProN",
-               "Meiryo",
-               sans-serif;
+  background-color: #FAF6EE;
+  color: #2F3330;
+
+  font-family:
+    "Yu Gothic Rounded",
+    "BIZ UDGothic",
+    "Hiragino Maru Gothic ProN",
+    "Meiryo",
+    sans-serif;
 }
+
+/* =========================================
+   タイトル
+========================================= */
 
 h1 {
-  margin-bottom: 40px;
+  margin: 0 0 24px;
 
-  color: #1565c0;
-  font-size: 42px;
+  padding: 10px 32px;
+
+  background-color: #FFFFFF;
+
+  border: 2px solid #DCE3DC;
+  border-radius: 999px;
+
+  box-shadow: 0 4px 12px rgba(47, 51, 48, 0.05);
+
+  color: #4A6B54;
+
+  font-size: 32px;
   font-weight: bold;
+
+  letter-spacing: 0.08em;
 }
 
-/* 見出し */
+/* =========================================
+   ユーザー選択
+========================================= */
 
-.header-row {
-  display: grid;
-  grid-template-columns: 150px 90px 90px 90px;
-
+.user-select {
+  display: flex;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  width: 100%;
+  max-width: 460px;
+
+  box-sizing: border-box;
+
+  margin-bottom: 32px;
+
+  padding: 14px 24px;
+
+  background-color: #FFFFFF;
+
+  border: 2px solid #E5DFD3;
+  border-radius: 16px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 
   font-size: 20px;
   font-weight: bold;
 
-  margin-bottom: 10px;
+  color: #4A4E4B;
 }
 
-/* 朝昼夕 */
+#user_button {
+  min-width: 110px;
+  min-height: 44px;
+
+  padding: 6px 18px;
+
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: bold;
+
+  color: #2F3330;
+
+  background-color: #F4EFE6;
+
+  border: 2px solid #5B7B65;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+#user_button:hover {
+  background-color: #EBE4D6;
+}
+
+#user_button:focus {
+  outline: none;
+
+  box-shadow: 0 0 0 3px rgba(91, 123, 101, 0.25);
+}
+
+/* =========================================
+   見出し
+========================================= */
+
+.header-row {
+  display: grid;
+
+  grid-template-columns: 110px 1fr 1fr 1fr;
+
+  align-items: center;
+  text-align: center;
+
+  width: 100%;
+  max-width: 460px;
+
+  box-sizing: border-box;
+
+  padding: 12px 16px;
+
+  margin-bottom: 10px;
+
+  background-color: #5B7B65;
+
+  color: #FFFFFF;
+
+  border-radius: 12px;
+
+  box-shadow: 0 2px 6px rgba(91, 123, 101, 0.2);
+
+  font-size: 17px;
+  font-weight: bold;
+
+  letter-spacing: 0.04em;
+}
+
+.header-row div {
+  white-space: nowrap;
+}
+
+/* =========================================
+   朝食・昼食・夕食
+========================================= */
 
 .meal-row {
   display: grid;
-  grid-template-columns: 150px 90px 90px 90px;
+
+  grid-template-columns: 110px 1fr 1fr 1fr;
 
   align-items: center;
 
-  min-height: 90px;
+  width: 100%;
+  max-width: 460px;
 
-  font-size: 28px;
+  box-sizing: border-box;
+
+  min-height: 76px;
+
+  padding: 10px 16px;
+
+  margin-bottom: 12px;
+
+  background-color: #FFFFFF;
+
+  border: 2px solid #E5DFD3;
+  border-radius: 16px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+
+  font-size: 24px;
   font-weight: bold;
+
+  color: #2F3330;
+
+  transition: border-color 0.2s ease;
 }
 
-/* ラベル */
+.meal-row:hover {
+  border-color: #B8C7BC;
+}
+
+.meal-row > div:first-child {
+  padding-left: 8px;
+}
+
+/* =========================================
+   ラベル
+========================================= */
 
 label {
   display: flex;
   justify-content: center;
   align-items: center;
+
+  height: 100%;
+
+  cursor: pointer;
 }
 
-/* ラジオボタン */
+/* =========================================
+   ラジオボタン
+========================================= */
 
 input[type="radio"] {
   appearance: none;
+  -webkit-appearance: none;
 
-  width: 36px;
-  height: 36px;
+  margin: 0;
 
-  border: 3px solid #888;
+  width: 38px;
+  height: 38px;
+
+  border: 3px solid #C5C0B5;
   border-radius: 50%;
 
-  background: #fff;
+  background: #FAF8F4;
 
   cursor: pointer;
+
+  transition: all 0.18s ease;
 }
 
-input[type="radio"]:checked {
-  border-color: #c0392b;
-  background: #c0392b;
+input[type="radio"]:hover {
+  transform: scale(1.08);
 
-  box-shadow: inset 0 0 0 8px #fff;
+  border-color: #8E9B92;
 }
 
-/* JS担当者が使用 */
+/* 必要 */
+
+.meal-row label:nth-of-type(1) input[type="radio"]:checked {
+  border-color: #3E7B52;
+  background: #3E7B52;
+
+  box-shadow:
+    inset 0 0 0 7px #FFFFFF,
+    0 2px 8px rgba(62, 123, 82, 0.35);
+}
+
+/* 未確定 */
+
+.meal-row label:nth-of-type(2) input[type="radio"]:checked {
+  border-color: #D4882A;
+  background: #D4882A;
+
+  box-shadow:
+    inset 0 0 0 7px #FFFFFF,
+    0 2px 8px rgba(212, 136, 42, 0.35);
+}
+
+/* 不必要 */
+
+.meal-row label:nth-of-type(3) input[type="radio"]:checked {
+  border-color: #C84B31;
+  background: #C84B31;
+
+  box-shadow:
+    inset 0 0 0 7px #FFFFFF,
+    0 2px 8px rgba(200, 75, 49, 0.35);
+}
+
+/* 登録完了後 */
 
 .registered input[type="radio"]:checked {
-  border-color: #2e7d32;
-  background: #2e7d32;
+  border-color: #2E7D32 !important;
+  background: #2E7D32 !important;
+
+  box-shadow:
+    inset 0 0 0 7px #FFFFFF,
+    0 2px 8px rgba(46, 125, 50, 0.35) !important;
 }
 
-/* ボタン */
+/* =========================================
+   登録ボタン
+========================================= */
 
 #Submit_Button {
-  margin-top: 40px;
+  margin-top: 20px;
 
-  width: 320px;
-  height: 80px;
+  width: 100%;
+  max-width: 340px;
+
+  height: 68px;
 
   border: none;
-  border-radius: 40px;
+  border-radius: 999px;
 
-  background: #2e7d32;
+  background: linear-gradient(
+    135deg,
+    #5B7B65 0%,
+    #44624E 100%
+  );
 
-  color: #fff;
-  font-size: 26px;
+  box-shadow: 0 6px 16px rgba(68, 98, 78, 0.28);
+
+  color: #FFFFFF;
+
+  font-family: inherit;
+  font-size: 24px;
   font-weight: bold;
 
-  cursor: pointer;
-}
+  letter-spacing: 0.06em;
 
-/* ↓重要：二重表示防止のため削除 */
-#Submit_Button::before {
-  content: none;
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 #Submit_Button:hover {
-  background: #1b5e20;
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(68, 98, 78, 0.36);
 }
 
-@media (max-width: 480px) {
-
-  h1 {
-    font-size: 32px;
-  }
-
-  .header-row,
-  .meal-row {
-    grid-template-columns: 80px 60px 60px 60px;
-  }
-
-  /* 必要・未確定・不必要 */
-  .header-row {
-    font-size: 12px;
-  }
-
-  .meal-row {
-    font-size: 20px;
-  }
-
-  #Submit_Button {
-    width: 220px;
-    height: 60px;
-    font-size: 20px;
-  }
+#Submit_Button:active {
+  transform: translateY(1px);
 }
 
-.user-select {
-  font-size: 22px;
-  font-weight: bold;
-
-  margin-bottom: 30px;
-}
-
-#user_button {
-  font-size: 20px;
-
-  padding: 6px 10px;
-
-  min-width: 80px;
-  min-height: 40px;
-
-  border: 2px solid #888;
-  border-radius: 6px;
-}
+/* =========================================
+   クリアボタン
+========================================= */
 
 #Clear_Button {
   margin-top: 25px;
 
-  padding: 8px 16px;
+  padding: 10px 24px;
 
-  font-size: 16px;
+  background-color: #FFFFFF;
 
-  border-radius: 6px;
+  border: 2px solid #D6CFC2;
+  border-radius: 999px;
+
+  color: #6B6860;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+
   cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+#Clear_Button:hover {
+  background-color: #FDF2F0;
+
+  border-color: #D97E54;
+
+  color: #C84B31;
+}
+
+/* =========================================
+   テーブル
+========================================= */
+
+table {
+  width: 100%;
+  max-width: 460px;
+
+  margin-top: 24px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  background-color: #FFFFFF;
+
+  border: 2px solid #DCE3DC;
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.05);
+
+  font-size: 19px;
+
+  text-align: center;
+}
+
+th {
+  background-color: #5B7B65;
+
+  color: #FFFFFF;
+
+  font-weight: bold;
+
+  padding: 12px 8px;
+
+  border: none;
+}
+
+td {
+  padding: 14px 8px;
+
+  border: none;
+  border-top: 1px solid #EAE5DC;
+
+  font-weight: bold;
+
+  color: #2F3330;
+}
+
+td:first-child {
+  width: 100px;
+
+  background-color: #F7F1E7;
+
+  color: #4A4E4B;
+}
+
+tr:nth-child(even) td:not(:first-child) {
+  background-color: #FCFBF8;
+}
+
+/* =========================================
+   スマホ
+========================================= */
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 20px 12px 40px;
+  }
+
+  h1 {
+    font-size: 26px;
+
+    padding: 8px 24px;
+
+    margin-bottom: 18px;
+  }
+
+  .user-select {
+    font-size: 19px;
+
+    padding: 12px 16px;
+
+    margin-bottom: 24px;
+  }
+
+  .header-row,
+  .meal-row {
+    grid-template-columns: 76px 1fr 1fr 1fr;
+
+    padding: 10px 12px;
+  }
+
+  .header-row {
+    font-size: 15px;
+  }
+
+  .meal-row {
+    min-height: 64px;
+
+    font-size: 20px;
+  }
+
+  input[type="radio"] {
+    width: 32px;
+    height: 32px;
+  }
+
+  #Submit_Button {
+    height: 58px;
+
+    font-size: 20px;
+  }
+
+  table {
+    font-size: 16px;
+  }
 }
